@@ -1,0 +1,10 @@
+{
+  "name": "w3c-pq-check-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pinned dependency for the cross-check (second implementation).",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1"
+  }
+}

@@ -1,0 +1,25 @@
+# Source: github.com/Wind4Greg/vc-di-quantum-resistant (fork head of w3c/vc-di-quantum-resistant PR 51)
+# Commit: 34a44841217963934360f1d06df7703d5df85b1a
+# Format: git blob id, then path in that repository. input/ keeps the same relative layout
+# (testVectors/ prefix removed; index.html is at the repository root).
+1f8b503227702e24980f86e616fa3dce2597d83e  testVectors/commonAlgs/hashing-combined.json
+2cc0227a061ea82e21b15c6c9d9404ce72711d54  testVectors/commonAlgs/proofConfig-mldsa44-jcs-2024.txt
+64b92e46b036de2a70b0463d42210b56ca25c457  testVectors/commonAlgs/proofConfig-mldsa44-rdfc-2024.txt
+5c8e7ef5c3f49bfd31b2799129c0c225429443ca  testVectors/commonAlgs/proofConfig-mldsa65-jcs-2024.txt
+64ee0c1886c81b2e1811c4b07eee9d1dafbf05e8  testVectors/commonAlgs/proofConfig-mldsa65-rdfc-2024.txt
+2ca7bfc3dbaf616293c06e7d8547022302a333ac  testVectors/commonAlgs/proofConfig-slhdsa128-jcs-2024.txt
+eea9e83cd150eba91482e8f4fe7d084e843dc273  testVectors/commonAlgs/proofConfig-slhdsa128-rdfc-2024.txt
+1e921b81c77885b67770d3620a72281824648c4f  testVectors/commonAlgs/transform-jcs-sha256.txt
+66db3e2a9a491bf16d510541b6c58aaed8cdf615  testVectors/commonAlgs/transform-rdfc-sha256.txt
+e946df5d6f4d84368247cfc779c435a204ad5f09  index.html
+c01ed05a7ee3b96d672407348a2cb6fb15f4f45c  testVectors/inputs/KeysMLDSA.json
+5c3b89b9ba5d22b22ffc7abddbc3c0e9cf75de02  testVectors/inputs/KeysSLHDSA.json
+78e130e80448794d80ace7782e67517e52ad96fb  testVectors/inputs/employmentAuth.json
+bc2488f3bf26ec8a9256f886ec67349724cd55a2  testVectors/inputs/proofOptions-general.json
+84c6250c7ec0e61e827f3a7416df40fb49da9f6b  testVectors/inputs/proofOptions-slhdsa128-rdfc-2024.json
+d63365adf3671ecd31cb02f3495e9447c269fb65  testVectors/mldsa44-jcs-2024/signed-mldsa44-jcs-2024.json
+7902ca27eff8b2395c09b9eed8a9bb0b7661d9a1  testVectors/mldsa44-rdfc-2024/signed-mldsa44-rdfc-2024.json
+7639032c570b028f51a74730afdd005b3cc0042d  testVectors/mldsa65-jcs-2024/signed-mldsa65-jcs-2024.json
+b2aa415a293381b47988b264e5448ae2ac1a61a8  testVectors/mldsa65-rdfc-2024/signed-mldsa65-rdfc-2024.json
+98dfc13ec808f009aba82d4d5e44642c12493ffa  testVectors/slhdsa128-jcs-2024/signed-slhdsa128-jcs-2024.json
+867aee58b5b39703801dcbb7477d881de4d6dbfb  testVectors/slhdsa128-rdfc-2024/signed-slhdsa128-rdfc-2024.json

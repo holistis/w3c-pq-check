@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Quantum-Resistant Cryptosuites v1.0</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+    <!--
+      === NOTA BENE ===
+      For the three scripts below, if your spec resides on dev.w3 you can check them
+      out in the same tree and use relative links so that they'll work offline,
+     -->
+    <script src="//www.w3.org/Tools/respec/respec-w3c" class="remove"></script>
+
+    <script class="remove">
+      var respecConfig = {
+        subtitle: "Quantum-resistant cryptosuites for Data Integrity",
+        // specification status (e.g. WD, LCWD, NOTE, etc.). If in doubt use ED.
+        group: "vc",
+        specStatus: "ED",
+
+        // the specification's short name, as in http://www.w3.org/TR/short-name/
+        shortName: "vc-di-quantum-resistant-1.0",
+
+        // if you wish the publication date to be other than today, set this
+        //publishDate:  "2023-11-14",
+
+        // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+        // and its maturity status
+        // previousPublishDate:  "1977-03-15",
+        // previousMaturity:  "WD",
+
+        // if there a publicly available Editor's Draft, this is the link
+        edDraftURI: "https://w3c.github.io/vc-di-quantum-resistant/",
+        //latestVersion: "https://www.w3.org/community/reports/credentials/CG-FINAL-di-quantum-safe-20260422/",
+
+        // if this is a LCWD, uncomment and set the end of its review period
+        //implementationReportURI: "https://w3c.github.io/vc-data-integrity/implementations/",
+        //crEnd: "2024-01-17",
+
+        // if you want to have extra CSS, append them to this list
+        // it is recommended that the respec.css stylesheet be kept
+        //extraCSS:             ["spec.css", "prettify.css"],
+
+        // editors, add as many as you like
+        // only "name" is required
+        editors: [{
+          name: "Greg Bernstein", url: "https://www.grotto-networking.com/",
+          company: "Invited Expert", w3cid: 140479
+        }, {
+          name: "Manu Sporny",
+          url: "https://www.linkedin.com/in/manusporny/",
+          company: "Digital Bazaar",
+          companyURL: "https://digitalbazaar.com/",
+          w3cid: 41758
+        }],
+
+        // authors, add as many as you like.
+        // This is optional, uncomment if you have authors as well as editors.
+        // only "name" is required. Same format as editors.
+
+        authors: [{
+          name: "Greg Bernstein", url: "https://www.grotto-networking.com/",
+          company: "Invited Expert", w3cid: 140479
+        }, {
+          name: "Dave Longley", url: "https://digitalbazaar.com/",
+          company: "Digital Bazaar", companyURL: "https://digitalbazaar.com/",
+          w3cid: 48025
+        }, {
+          name: "Manu Sporny",
+          url: "https://www.linkedin.com/in/manusporny/",
+          company: "Digital Bazaar",
+          companyURL: "https://digitalbazaar.com/",
+          w3cid: 41758
+        }, {
+          name: "Will Abramson",
+          url: "https://drwip.com/",
+          company: "Legendary Requirements",
+          companyURL: "https://legreq.com/",
+          w3cid: 0
+        }],
+
+        // extend the bibliography entries
+        //localBiblio: webpayments.localBiblio,
+
+        // name of the WG
+        //wg:           "W3C Credentials Community Group",
+
+        // URI of the public WG page
+        //wgURI:        "https://www.w3.org/community/credentials/",
+
+        // name (with the @w3c.org) of the public mailing to which comments are due
+        //wgPublicList: "public-credentials",
+
+        github: "https://github.com/w3c/vc-di-quantum-resistant",
+
+        otherLinks: [],
+
+        // URI of the patent status for this WG, for Rec-track documents
+        // !!!! IMPORTANT !!!!
+        // This is important for Rec-track documents, do not copy a patent URI from a random
+        // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+        // Team Contact.
+        // wgPatentURI:  "",
+        maxTocLevel: 4,
+        /*preProcess: [ webpayments.preProcess ],
+        alternateFormats: [ {uri: "diff-20111214.html", label: "diff to previous version"} ],
+        */
+        localBiblio: {
+          MULTIBASE: {
+            title: "Multibase",
+            href: "https://datatracker.ietf.org/doc/html/draft-multiformats-multibase-01",
+          },
+          MULTICODEC: {
+            title: "Multicodec",
+            href: "https://github.com/multiformats/multicodec/",
+          },
+          SECG2: {
+            title: "SEC 2: Recommended Elliptic Curve Domain Parameters",
+            href: "https://www.secg.org/sec2-v2.pdf",
+            date: "January 27, 2010",
+            publisher: "Certicom Research"
+          },
+          "NIST-SP-800-186": {
+            title: "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+            authors: ["Lily Chen", "Dustin Moody", "Karen Randall", "Andrew Regenscheid", "Angela Robinson"],
+            date: "February 2023",
+            publisher: "National Institute of Standards and Technology"
+          },
+          "NIST-SP-800-186": {
+            title: "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+            authors: ["Lily Chen", "Dustin Moody", "Karen Randall", "Andrew Regenscheid", "Angela Robinson"],
+            date: "February 2023",
+            publisher: "National Institute of Standards and Technology"
+          },
+          "NIST-SP-800-57-Part-1R6": {
+            title: "Recommendation for Key Management: Part 1r6 ipd -- General",
+            authors: ["Elaine Barker"],
+            date: "December 2025",
+            publisher: "National Institute of Standards and Technology",
+            href: "https://doi.org/10.6028/NIST.SP.800-57pt1r6.ipd"
+          },
+          "FIPS-204": {
+            title: "Module-Lattice-Based Digital Signature Standard",
+            authors: [],
+            date: "August 2024",
+            publisher: "Federal Information Processing Standards",
+            href: "https://csrc.nist.gov/pubs/fips/204/final"
+          },
+          "FIPS-205": {
+            title: "Stateless Hash-Based Digital Signature Standard",
+            authors: [],
+            date: "August 2024",
+            publisher: "Federal Information Processing Standards",
+            href: "https://csrc.nist.gov/pubs/fips/205/final"
+          },
+          "FALCON": {
+            title: "Fast-Fourier Lattice-based Compact Signatures over NTRU",
+            authors: [],
+            // date: "August 2024",
+            // publisher: "",
+            href: "https://falcon-sign.info/"
+          },
+          "SQISIGN": {
+            title: "SQI Sign",
+            authors: [],
+            // date: "August 2024",
+            // publisher: "",
+            href: "https://sqisign.org/"
+          },
+          "FIPS-204": {
+            title: "Module-Lattice-Based Digital Signature Standard",
+            authors: [],
+            date: "August 2024",
+            publisher: "Federal Information Processing Standards",
+            href: "https://csrc.nist.gov/pubs/fips/204/final"
+          },
+          "FIPS-205": {
+            title: "Stateless Hash-Based Digital Signature Standard",
+            authors: [],
+            date: "August 2024",
+            publisher: "Federal Information Processing Standards",
+            href: "https://csrc.nist.gov/pubs/fips/205/final"
+          },
+          "SQISIGN": {
+            title: "SQI Sign",
+            authors: [],
+            // date: "August 2024",
+            // publisher: "",
+            href: "https://sqisign.org/"
+          },
+          "BUFF":  {
+            title: "BUFFing signature schemes beyond unforgeability and the case of post-quantum signatures",
+            authors:  ["C. Cremers", "S. Düzlü", "R. Fiedler", "M. Fischlin", "C. Janson"],
+            date: "2020",
+            href: "https://eprint.iacr.org/2020/1525"
+          },
+          Provable_Ed25519: {
+            authors: ["Jacqueline Brendel", "Cas Cremers", "Dennis Jackson", "Mang Zhao"],
+            title: "The Provable Security of Ed25519: Theory and Practice",
+            publisher: "Cryptology ePrint Archive, Paper 2020/823",
+            date: "2020",
+            href: "https://eprint.iacr.org/2020/823"
+          }
+        },
+        xref: ["INFRA", "VC-DATA-MODEL-2.0", "VC-DATA-INTEGRITY-1.1"],
+        lint: { "informative-dfn": false },
+        otherLinks: [{
+          key: "Related Specifications",
+          data: [{
+            value: "The Verifiable Credentials Data Model",
+            href: "https://www.w3.org/TR/vc-data-model/"
+          }, {
+            value: "Verifiable Credential Data Integrity",
+            href: "https://www.w3.org/TR/vc-data-integrity/"
+          }, {
+            value: "The Elliptic Curve Digital Signature Algorithm Cryptosuites",
+            href: "https://www.w3.org/TR/vc-di-ecdsa/"
+          }, {
+            value: "The Edwards Digital Signature Algorithm Cryptosuites",
+            href: "https://www.w3.org/TR/vc-di-eddsa/"
+          }, {
+            value: "The BBS Digital Signature Algorithm Cryptosuites",
+            href: "https://www.w3.org/TR/vc-di-bbs/"
+          }]
+        }]
+      };
+    </script>
+    <style>
+code {
+  color: rgb(199, 73, 0);
+  font-weight: bold;
+}
+pre.nohighlight {
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+pre .highlight {
+  font-weight: bold;
+  color: green;
+}
+pre .comment {
+  font-weight: bold;
+  color: Gray;
+}
+.color-text {
+  font-weight: bold;
+  text-shadow: -1px 0 black, 0 1px black, 1px 0 black, 0 -1px black;
+}
+ol.algorithm {
+  counter-reset: numsection;
+  list-style-type: none;
+}
+ol.algorithm li {
+  margin: 0.5em 0;
+}
+ol.algorithm li:before {
+  font-weight: bold;
+  counter-increment: numsection;
+  content: counters(numsection, ".") ") ";
+}
+    </style>
+  </head>
+  <body>
+    <section id="abstract">
+      <p>
+This specification describes several Data Integrity Cryptosuites for use when
+generating a digital signature using Post-Quantum digital signature algorithms.
+      </p>
+    </section>
+
+    <section id="sotd">
+
+      <p>
+This specification is experimental, do not use it in any production setting.
+      </p>
+
+    </section>
+
+    <section>
+      <h2>Introduction</h2>
+      <p>
+This specification defines several cryptographic suites for the purposes of
+creating and verifying proofs for Post-Quantum signatures, in conformance with
+the Data Integrity [[VC-DATA-INTEGRITY]] specification.
+      </p>
+      <p>
+This specification uses either the RDF Dataset Canonicalization Algorithm
+[[RDF-CANON]] or the JSON Canonicalization Scheme [[RFC8785]] to transform the
+input document into its canonical form. It uses a hash based on SHA-2 [[RFC6234]]
+and appropriate to the security category as the message digest, and supports a
+number of different Post-Quantum signature algorithms with varying properties
+such as public key size, signature size, and computational and implementational
+complexity.
+      </p>
+
+      <section id="terminology">
+        <h3>Terminology</h3>
+
+        <p>
+Terminology used throughout this document is defined in the
+<a data-cite="VC-DATA-INTEGRITY#terminology">Terminology</a> section of the
+[[[VC-DATA-INTEGRITY]]] specification.
+        </p>
+
+      </section>
+
+      <section id="conformance">
+        <p>
+A <dfn>conforming proof</dfn> is any concrete expression of the data model
+that complies with the normative statements in this specification. Specifically,
+all relevant normative statements in Sections [[[#data-model]]] and
+[[[#Algorithms]]] of this document MUST be enforced.
+        </p>
+
+        <p>
+A <dfn class="lint-ignore">conforming processor</dfn> is any algorithm realized
+as software and/or hardware that generates or consumes a
+[=conforming proof=]. Conforming processors MUST produce errors when
+non-conforming documents are consumed.
+        </p>
+	<p>
+This document contains examples of JSON and JSON-LD data. Some of these examples
+are invalid JSON, as they include features such as inline comments (`//`)
+explaining certain portions and ellipses (`...`) indicating the omission of
+information that is irrelevant to the example. Such parts need to be
+removed if implementers want to treat the examples as valid JSON or JSON-LD.
+        </p>
+      </section>
+
+    </section>
+
+    <section>
+      <h2>Data Model</h2>
+
+      <p>
+The following sections outline the data model that is used by this specification
+to express verification methods, such as cryptographic public keys, and
+data integrity proofs, such as digital signatures.
+      </p>
+
+      <section id="VerificationMethods">
+        <h3>Verification Methods</h3>
+        <p>
+These verification methods are used to verify Data Integrity Proofs
+[[VC-DATA-INTEGRITY]] produced using the cryptographic key material for the
+various algorithms and parameter sets supported by this specification.
+The encoding formats for these key types are provided in this section. Lossless
+cryptographic key transformation processes that result in equivalent
+cryptographic key material MAY be used during the processing of digital
+signatures.
+        </p>
+
+        <section>
+          <h4>Multikey</h4>
+          <p>
+The <a data-cite="CID#Multikey">Multikey format</a>, defined in
+[[[CID]]], is used to express public keys for the cryptographic
+suites defined in this specification.
+          </p>
+          <p>
+The `publicKeyMultibase` property represents a Multibase-encoded Multikey
+expression of a public key.
+          </p>
+
+          <table class="data numbered"  id="MultiKeyTable">
+            <caption><em>Public Key Summary, all sizes in bytes.</em></caption>
+            <thead>
+              <tr>
+                <th>Signature Name</th>
+                <th>Varint Code</th>
+                <th>Multi-Byte Prefix</th>
+                <th>Raw Public Key Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ML-DSA-44</td>
+                <td>0x1210</td>
+                <td>0x9024</td>
+                <td>1312</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-65</td>
+                <td>0x1211</td>
+                <td>0x9124</td>
+                <td>1952</td>
+              </tr>
+              <!-- <tr>
+                <td>ML-DSA-87</td>
+                <td>0x1212</td>
+                <td>0x9224</td>
+                <td>2592</td>
+              </tr> -->
+              <tr>
+                <td>SLH-DSA-SHA2-128s</td>
+                <td>0x1220</td>
+                <td>0xa024</td>
+                <td>32</td>
+              </tr>
+            <!-- <tr>
+              <td>SLH-DSA-SHA2-192s</td>
+              <td>0x1224</td>
+              <td>0xa424</td>
+              <td>48</td>
+            </tr>
+            <tr>
+              <td>SLH-DSA-SHA2-256s</td>
+              <td>0x1228</td>
+              <td>0xa824</td>
+              <td>64</td>
+            </tr> -->
+              <tr>
+                <td>FALCON-512<sup>*</sup></td>
+                <td>0x122c</td>
+                <td>0xac24</td>
+                <td>897</td>
+              </tr>
+              <tr>
+                <td>SQIsign-I<sup>*</sup></td>
+                <td>0x122e</td>
+                <td>0xae24</td>
+                <td>83</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+The Multikey encoding of a public key for a signature supported by this
+specification MUST start with the corresponding multi-byte prefix for the
+signature named in [[[#MultiKeyTable]]] followed by the raw public key bytes.
+This multi-byte prefix is the varint expression of the varint code
+given in the previous table.
+The resulting value will have a byte length given by the raw public key size in
+the table plus the length of the multi-byte prefix. This value MUST then be
+encoded
+using the base-64-url alphabet, according to the
+<a data-cite="CID#multibase-0">Multibase section</a> of
+[[[CID]]] and then prepended with the base-64-url
+Multibase header (`u`).
+          </p>
+          <p class="informative">
+Examples of all the `publicKeyMultibase` encodings defined in this specification
+can be found in appendix [[[#TestVectors]]].
+          </p>
+          <p class="ednote">
+Note*: The codes given in [[[#MultiKeyTable]]] for FALCON-512 and SQIsign-I are
+preliminary and not currently registered with
+<a href="https://github.com/multiformats/multicodec/blob/master/table.csv">
+multicodecs</a>. When these signature schemes are formalized by NIST or other
+SDOs these values should be updated/registered.
+          </p>
+
+          <p>
+The `secretKeyMultibase` property represents a Multibase-encoded Multikey
+expression of a secret key (also sometimes referred to as a
+private key).
+          </p>
+          <table class="data numbered" id="SecretMultiKeyTable">
+            <caption><em>Secret Key Summary, all sizes in bytes.</em></caption>
+            <thead>
+              <tr>
+                <th>Signature Name</th>
+                <th>Varint Code</th>
+                <th>Multi-Byte Prefix</th>
+                <th>Raw Secret Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ML-DSA-44 key<sup>1</sup></td>
+                <td>0x1317</td>
+                <td>0x9726</td>
+                <td>2560</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-44 seed<sup>1</sup></td>
+                <td>0x131a</td>
+                <td>0x9a26</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-65 key<sup>1</sup></td>
+                <td>0x1318</td>
+                <td>0x9826</td>
+                <td>4032</td>
+              </tr>
+              <tr>
+                <td>ML-DSA-65 seed<sup>1</sup></td>
+                <td>0x131b</td>
+                <td>0x9b26</td>
+                <td>32</td>
+              </tr>
+              <tr>
+                <td>SLH-DSA-SHA2-128s</td>
+                <td>0x131d</td>
+                <td>0x9d26</td>
+                <td>64</td>
+              </tr>
+              <tr>
+                <td>FALCON-512<sup>**</sup></td>
+                <td>0x1321</td> <!--Not submitted to multicoded yet -->
+                <td>0xa126</td>
+                <td>1281</td>
+              </tr>
+              <tr>
+                <td>SQIsign-I<sup>**</sup></td>
+                <td>0x1322</td> <!--Not submitted to multicoded yet -->
+                <td>0xa226</td>
+                <td>270</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+Note<sup>1</sup>: For ML-DSA signatures, the private key is generated from a 
+private seed. Whether one retains the full private key or regenerates it from
+the corresponding seed is an implementation decision.
+          </p>
+          <p>
+The Multikey encoding of a secret key for a signature supported by this
+specification MUST start with the corresponding multi-byte prefix for the
+signature named in [[[#SecretMultiKeyTable]]] followed by the raw public key bytes.
+This multi-byte prefix is the varint expression of the varint code
+given in the previous table.
+The resulting value will have a byte length given by the raw public key size in
+the table plus the length of the multi-byte prefix. This value MUST then be
+encoded
+using the base-64-url alphabet, according to the
+<a data-cite="CID#multibase-0">Multibase section</a> of
+[[[CID]]] and then prepended with the base-64-url
+Multibase header (`u`).
+          </p>
+          <p class="ednote">
+Note**: The codes given in [[[#SecretMultiKeyTable]]] for  
+FALCON-512, and SQIsign-I are
+preliminary and not currently registered with
+<a href="https://github.com/multiformats/multicodec/blob/master/table.csv">
+multicodecs</a>. When these signature schemes are formalized by NIST or other
+SDOs, these values should be updated/registered.
+          </p>
+
+
+          <p class="advisement">
+            Developers are advised to prevent accidental publication of a representation of a secret
+            key, and to not export the `secretKeyMultibase` property by default, when serializing
+            key pairs as Multikey.
+          </p>
+        </section>
+
+      </section>
+
+      <section>
+        <h3>Proof Representations</h3>
+
+        <p>
+This section details the proof representation formats that are defined by
+this specification.
+        </p>
+
+        <section id="DataIntegrityProof">
+          <h4>DataIntegrityProof</h4>
+          <p>
+A proof contains the attributes specified in the
+<a href="https://www.w3.org/TR/vc-data-integrity/#proofs">Proofs section</a>
+of [[VC-DATA-INTEGRITY]] with the following restrictions.
+          </p>
+          <p>
+The `type` property of the proof MUST be `DataIntegrityProof`.
+          </p>
+          <p>
+The `cryptosuite` property of the proof MUST be one of the values from
+[[[#CryptosuiteTable]]], below, or [[[#SDCryptosuiteTable]]] for selective
+disclosure cryptosuites.
+          </p>
+
+          <table id="CryptosuiteTable" class="data numbered">
+            <caption><em>Full Disclosure Cryptosuites.</em> </caption>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Signature Algorithm</th>
+                <th>Signature Length</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>`mldsa44-rdfc-2024`</td>
+                <td>ML-DSA-44</td>
+                <td>2420</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`mldsa44-jcs-2024`</td>
+                <td>ML-DSA-44</td>
+                <td>2420</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`mldsa65-rdfc-2024`</td>
+                <td>ML-DSA-65</td>
+                <td>3309</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`mldsa65-jcs-2024`</td>
+                <td>ML-DSA-65</td>
+                <td>3309</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <!-- <tr>
+                <td>`mldsa87-rdfc-2024`</td>
+                <td>ML-DSA-87</td>
+                <td>4627</td>
+              </tr>
+              <tr>
+                <td>`mldsa87-jcs-2024`</td>
+                <td>ML-DSA-87</td>
+                <td>4627</td>
+              </tr> -->
+              <tr>
+                <td>`slhdsa128-rdfc-2024`</td>
+                <td>SLH-DSA-SHA2-128s</td>
+                <td>7856</td>
+                <td><a href="#SLHDSA_Cryptosuites">SLH-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`slhdsa128-jcs-2024`</td>
+                <td>SLH-DSA-SHA2-128s</td>
+                <td>7856</td>
+                <td><a href="#SLHDSA_Cryptosuites">SLH-DSA</a></td>
+              </tr>
+              <!-- <tr>
+                <td>`slhdsa192-rdfc-2024`</td>
+                <td>SLH-DSA-SHA2-192s</td>
+                <td>16224</td>
+              </tr>
+              <tr>
+                <td>`slhdsa192-jcs-2024`</td>
+                <td>SLH-DSA-SHA2-192s</td>
+                <td>16224</td>
+              </tr>
+              <tr>
+                <td>`slhdsa256-rdfc-2024`</td>
+                <td>SLH-DSA-SHA2-256s</td>
+                <td>29792</td>
+              </tr>
+              <tr>
+                <td>`slhdsa256-jcs-2024`</td>
+                <td>SLH-DSA-SHA2-256s</td>
+                <td>29792</td>
+              </tr> -->
+              <tr>
+                <td>`falcon512-rdfc-2024`</td>
+                <td>FALCON-512</td>
+                <td>666</td>
+                <td><a href="#Falcon_Cryptosuites">FALCON</a></td>
+              </tr>
+              <tr>
+                <td>`falcon512-jcs-2024`</td>
+                <td>FALCON-512</td>
+                <td>666</td>
+                <td><a href="#Falcon_Cryptosuites">FALCON</a></td>
+              </tr>
+              <tr>
+                <td>`sqisign1-rdfc-2024`</td>
+                <td>SQIsign-I</td>
+                <td>200</td>
+                <td><a href="#SQISign_Cryptosuites">SQIsign</a></td>
+              </tr>
+              <tr>
+                <td>`sqisign1-jcs-2024`</td>
+                <td>SQIsign-I</td>
+                <td>200</td>
+                <td><a href="#SQISign_Cryptosuites">SQIsign</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+The value of the `proofValue` property of the proof MUST be a signature produced
+by the signature algorithm corresponding to the `cryptosuite` given in
+[[[#CryptosuiteTable]]].
+This signature is produced according to using the algorithms specified in section
+[[[#Algorithms]]], then encoded using the base-64-url-nopad header and
+alphabet as described in the
+<a href="https://www.w3.org/TR/cid-1.0/#multibase-0">
+Multibase section</a> of [[CID]].
+          </p>
+          <p class="informative">
+Examples of the `proofValue` for all the cryptosuites defined in this
+specification can be found in appendix [[[#TestVectors]]].
+          </p>
+        </section>
+      </section>
+    </section>
+
+    <section id="Algorithms">
+      <h2>Algorithms</h2>
+      <p>
+The following sections describe multiple Data Integrity cryptographic suites
+that utilize quantum safe signature algorithms at different claimed security
+categories. For a given claimed security category, an appropriate hash function
+is specified.
+      </p>
+      <p>
+From [[[NIST-SP-800-57-Part-1R6]]],
+Section 4.6.1.4 on the "Security Strengths of Hash Functions, XOFs, and Their
+Applications," the following hash functions are chosen for use with digital
+signatures in [[[#HashSigTable]]].
+      </p>
+      <table id="HashSigTable" class="data numbered">
+        <caption><em>Hashes for Signatures.</em> </caption>
+        <thead>
+          <tr>
+            <th>Security Strength</th>
+            <th>Hash Function</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Category 1 or 2</td>
+            <td>SHA-256</td>
+          </tr>
+          <tr>
+            <td>Category 3 or 4</td>
+            <td>SHA-384</td>
+          </tr>
+          <tr>
+            <td>Category 5</td>
+            <td>SHA-512</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+This specification supports cryptosuites based on both the Universal RDF Dataset
+Canonicalization Algorithm [[RDF-CANON]], `rdfc` and JSON Canonicalization
+Scheme [[RFC8785]], `jcs`.
+      </p>
+      <p>
+Implementations SHOULD fetch and cache verification method information as
+early as possible when adding or verifying proofs. Parameters passed to
+functions in this section use information from the verification method
+&mdash; such as the public key size &mdash; to determine function parameters
+&mdash; such as the cryptographic hashing algorithm.
+      </p>
+      <p class="advisement">
+When the RDF Dataset Canonicalization Algorithm [[RDF-CANON]] is used,
+implementations of that algorithm will detect
+<a data-cite="RDF-CANON#dataset-poisoning">dataset poisoning</a>
+by default, and abort processing upon detection.
+      </p>
+
+      <section id="InstantiateCryptosuite">
+        <h3>Instantiate Cryptosuite</h3>
+
+        <p>
+This algorithm is used to configure a cryptographic suite to be used by the
+<a data-cite="vc-data-integrity#add-proof">Add Proof</a> and
+<a data-cite="vc-data-integrity#verify-proof">Verify Proof</a>
+functions in [[[VC-DATA-INTEGRITY-1.1]]]. The algorithm takes an options object
+([=map=] |options|) as input and returns a [=data integrity cryptographic suite
+instance|cryptosuite instance=] ([=struct=] |cryptosuite|).
+        </p>
+
+        <ol class="algorithm">
+          <li>
+Initialize |cryptosuite| to an empty [=struct=].
+          </li>
+          <li>
+If |options|.|type| does not equal `DataIntegrityProof`, return |cryptosuite|.
+          </li>
+
+          <li>
+If |options|.|cryptosuite| is listed in [[[#CryptosuiteTable]]] then:
+            <ol class="algorithm">
+              <li>
+Set the values of the parameters `canonScheme`, `hashName`, `sigFunc`, and
+`verifyFunc`, as indicated in the section corresponding to the "Details" 
+column in the [[[#CryptosuiteTable]]] with  `proofEncoding` set to `base64`.
+              </li>
+              <li>
+Set |cryptosuite|.|createProof| to the algorithm in Section
+[[[VC-DATA-INTEGRITY-1.1#create-proof]]] passing in the above parameters.
+              </li>
+              <li>
+Set |cryptosuite|.|verifyProof| to the algorithm in Section
+[[[VC-DATA-INTEGRITY-1.1#verify-proof-0]]] passing in the above parameters.
+              </li>
+            </ol>
+          </li>
+
+          <li>
+If |options|.|cryptosuite| is listed in [[[#SDCryptosuiteTable]]] then:
+            <ol class="algorithm">
+              <li>
+Set the values of the parameters `approach`, `hashName`, `sigFunc`, and
+`verifyFunc`, as indicated in the corresponding
+column in the [[[#SDCryptosuiteTable]]].
+              </li>
+              <li>
+Set |cryptosuite|.|createBaseProof| to the algorithm in Section
+[[[VC-DATA-INTEGRITY-1.1#create-base-proof]]] passing in the above parameters.
+              </li>
+              <li>
+Set |cryptosuite|.|addDerivedProof| to the algorithm in Section
+[[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]] passing in the above parameters.
+              </li>
+              <li>
+Set |cryptosuite|.|verifyDerivedProof| to the algorithm in Section
+[[[VC-DATA-INTEGRITY-1.1#verify-derived-proof]]] passing in the above parameters.
+              </li>
+            </ol>
+          </li>
+
+          <li>
+Return |cryptosuite|.
+          </li>
+        </ol>
+
+      </section>
+      <section id="MLDSA_Cryptosuites">
+        <h3>ML-DSA Cryptosuites</h3>
+        <p>
+The Module-Lattice-Based Digital Signature Standard defined in [[[FIPS-204]]]
+[[FIPS-204]] defines parameter sets for three different claimed security
+strengths. The claimed security strengths, private key, public key, and
+signature sizes are summarized in [[[#MLSummaryTable]]].
+        </p>
+        <table id="MLSummaryTable" class="data numbered">
+          <caption><em>ML-DSA Signatures Summary, all sizes in bytes.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Security</th>
+              <th>Private Key</th>
+              <th>Public Key</th>
+              <th>Signature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ML-DSA-44</td>
+              <td>Category 2</td>
+              <td>2560</td>
+              <td>1312</td>
+              <td>2420</td>
+            </tr>
+            <tr>
+              <td>ML-DSA-65</td>
+              <td>Category 3</td>
+              <td>4032</td>
+              <td>1952</td>
+              <td>3309</td>
+            </tr>
+            <tr>
+              <td>ML-DSA-87</td>
+              <td>Category 5</td>
+              <td>4896</td>
+              <td>2592</td>
+              <td>4627</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+Supporting both the Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
+"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
+security category of 2, leads to the
+family of ML-DSA cryptosuites given in [[[#MLSuitesTable]]].
+        </p>
+        <table id="MLSuitesTable" class="data numbered">
+          <caption><em>Supported ML-DSA Cryptosuites.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Canonalization</th>
+              <th>Signature/Verification</th>
+              <th>Hash</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`mldsa44-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>ML-DSA-44</td>
+              <td>SHA-256</td>
+            </tr>
+            <tr>
+              <td>`mldsa44-jcs-2024`</td>
+              <td>JCS</td>
+              <td>ML-DSA-44</td>
+              <td>SHA-256</td>
+            </tr>
+            <tr>
+              <td>`mldsa65-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>ML-DSA-65</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`mldsa65-jcs-2024`</td>
+              <td>JCS</td>
+              <td>ML-DSA-65</td>
+              <td>SHA-384</td>
+            </tr>
+            <!-- <tr>
+              <td>`mldsa87-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>ML-DSA-87</td>
+              <td>SHA-512</td>
+            </tr>
+            <tr>
+              <td>`mldsa87-jcs-2024`</td>
+              <td>JCS</td>
+              <td>ML-DSA-87</td>
+              <td>SHA-512</td>
+            </tr> -->
+          </tbody>
+        </table>
+
+      </section>
+      <section id="SLHDSA_Cryptosuites">
+        <h3>SLH-DSA Cryptosuites</h3>
+        <p>
+The Stateless Hash-Based Digital Signature Standard defined in [[[FIPS-205]]]
+[[FIPS-205]]
+defines parameter sets for three different claimed security strengths,
+optimized for size or speed, and a specified hash function family. This
+specification considers a subset
+of these parameter sets, optimized for smaller size, and based on the SHA2 hash
+function family, as shown in [[[#SLHSigTable]]].
+        </p>
+        <table id="SLHSigTable" class="data numbered">
+          <caption><em>SLH-DSA Signatures Summary, all sizes in bytes.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Security</th>
+              <th>Private Key</th>
+              <th>Public Key</th>
+              <th>Signature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SLH-DSA-SHA2-128s</td>
+              <td>Category 1</td>
+              <td>64</td>
+              <td>32</td>
+              <td>7856</td>
+            </tr>
+            <tr>
+              <td>SLH-DSA-SHA2-192s</td>
+              <td>Category 3</td>
+              <td>96</td>
+              <td>48</td>
+              <td>16224</td>
+            </tr>
+            <tr>
+              <td>SLH-DSA-SHA2-256s</td>
+              <td>Category 5</td>
+              <td>128</td>
+              <td>64</td>
+              <td>29792</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+Supporting both Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
+"`rdfc`", JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
+security category of 1, leads to the
+family of ML-DSA cryptosuites given in [[[#SLHSuiteTable]]].
+        </p>
+        <table id="SLHSuiteTable" class="data numbered">
+          <caption><em>Supported SLH-DSA Cryptosuites.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Canonizalization</th>
+              <th>Signature/Verification</th>
+              <th>Hash</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`slhdsa128-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>SLH-DSA-SHA2-128s</td>
+              <td>SHA-256</td>
+            </tr>
+            <tr>
+              <td>`slhdsa128-jcs-2024`</td>
+              <td>JCS</td>
+              <td>SLH-DSA-SHA2-128s</td>
+              <td>SHA-256</td>
+            </tr>
+            <!-- <tr>
+              <td>`slhdsa192-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>SLH-DSA-SHA2-192s</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`slhdsa192-jcs-2024`</td>
+              <td>JCS</td>
+              <td>SLH-DSA-SHA2-192s</td>
+              <td>SHA-384</td>
+            </tr>
+            <tr>
+              <td>`slhdsa256-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>SLH-DSA-SHA2-256s</td>
+              <td>SHA-512</td>
+            </tr>
+            <tr>
+              <td>`slhdsa256-jcs-2024`</td>
+              <td>JCS</td>
+              <td>SLH-DSA-SHA2-256s</td>
+              <td>SHA-512</td>
+            </tr> -->
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="Falcon_Cryptosuites">
+        <h3>FALCON Cryptosuites</h3>
+        <p class="ednote">
+The [[FALCON]] signature algorithm is
+undergoing standardization by NIST. The information presented here is based on
+the
+<a href="https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization/round-3-submissions">
+Post-Quantum Cryptography Round 3 Submission</a> information. This section will
+be updated when the NIST specification is issued.
+        </p>
+        <p>
+[[FALCON]] is a lattice-based signature scheme. It stands for the following acronym:
+<u>FA</u>st Fourier <u>L</u>attice-based <u>CO</u>mpact signatures over
+<u>N</u>TRU. FALCON defines parameter sets for two different claimed security
+strengths. The
+claimed security strengths, private key, public key, and signature sizes are
+summarized in [[[#FalconSummaryTable]]].
+        </p>
+        <table id="FalconSummaryTable" class="data numbered">
+          <caption><em>FALCON Signatures Summary, all sizes in bytes.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Security</th>
+              <th>Private Key</th>
+              <th>Public Key</th>
+              <th>Signature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>FALCON-512</td>
+              <td>Category 1</td>
+              <td>1281</td>
+              <td>897</td>
+              <td>666</td>
+            </tr>
+            <tr>
+              <td>FALCON-1024</td>
+              <td>Category 5</td>
+              <td>2305</td>
+              <td>1793</td>
+              <td>1280</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="ednote">
+Private key size information from
+<a href="https://openquantumsafe.org/liboqs/algorithms/sig/falcon.html">
+  openquantumsafe.org</a>.
+        </p>
+        <p>
+Supporting both the Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
+"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
+security category of 1, leads to the
+family of FALCON cryptosuites given in [[[#FALCONSuitesTable]]].
+        </p>
+        <table id="FALCONSuitesTable" class="data numbered">
+          <caption><em>Supported FALCON Cryptosuites.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Canonalization</th>
+              <th>Signature/Verification</th>
+              <th>Hash</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`falcon512-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>FALCON-512</td>
+              <td>SHA-256</td>
+            </tr>
+            <tr>
+              <td>`falcon512-jcs-2024`</td>
+              <td>JCS</td>
+              <td>FALCON-512</td>
+              <td>SHA-256</td>
+            </tr>
+            <!--
+            <tr>
+              <td>`falcon1024-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>FALCON-1024</td>
+              <td>SHA-512</td>
+            </tr>
+            <tr>
+              <td>`falcon1024-jcs-2024`</td>
+              <td>JCS</td>
+              <td>FALCON-1024</td>
+              <td>SHA-512</td>
+            </tr> -->
+          </tbody>
+        </table>
+
+      </section>
+
+      <section id="SQISign_Cryptosuites">
+        <h3>SQIsign Cryptosuites</h3>
+        <p class="ednote">
+The <a href="https://sqisign.org/">SQIsign</a> signature algorithm has been
+submitted to NIST. SQIsign aims for very compact key and signature sizes.
+The information presented here is based on
+<a href="https://sqisign.org/spec/sqisign-20260901.pdf">specification v3.0,
+2026-09-01</a>. This section will be updated as appropriate.
+        </p>
+        <p>
+SQIsign relies on the hardness of a computational problem from number theory:
+computing the endomorphism ring of a supersingular elliptic curve, the
+endomorphism ring problem. SQIsign defines parameter sets for three different
+claimed security strengths. The claimed security strengths, private key, public
+key, and signature sizes are summarized in [[[#SQISummaryTable]]].
+        </p>
+
+        <table id="SQISummaryTable" class="data numbered">
+          <caption><em>SQIsign Signatures Summary, all sizes in bytes.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Security</th>
+              <th>Private Key</th>
+              <th>Public Key</th>
+              <th>Signature</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SQIsign-I</td>
+              <td>Category 1</td>
+              <td>270</td>
+              <td>83</td>
+              <td>200</td>
+            </tr>
+            <tr>
+              <td>SQIsign-III</td>
+              <td>Category 3</td>
+              <td>417</td>
+              <td>129</td>
+              <td>306</td>
+            </tr>
+            <tr>
+              <td>SQIsign-V</td>
+              <td>Category 5</td>
+              <td>549</td>
+              <td>169</td>
+              <td>406</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+Supporting both the Universal RDF Dataset Canonicalization Algorithm [[RDF-CANON]],
+"`rdfc`", the JSON Canonicalization Scheme [[RFC8785]], "`jcs`", and a maximum
+security category of 1, leads to the
+family of SQIsign cryptosuites given in [[[#SQISuitesTable]]].
+        </p>
+        <table id="SQISuitesTable" class="data numbered">
+          <caption><em>Supported SQIsign Cryptosuites.</em> </caption>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Canonalization</th>
+              <th>Signature/Verification</th>
+              <th>Hash</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`sqisign1-rdfc-2024`</td>
+              <td>RDFC</td>
+              <td>SQIsign-I</td>
+              <td>SHA-256</td>
+            </tr>
+            <tr>
+              <td>`sqisign1-jcs-2024`</td>
+              <td>JCS</td>
+              <td>SQIsign-I</td>
+              <td>SHA-256</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </section>
+      <section id="SelectiveDisclosure">
+        <h3>Selective Disclosure Cryptosuites for Quantum Resistant Signatures</h3>
+        <p class="informative">
+The [[VC-DATA-INTEGRITY-1.1]] specification defines [=selective disclosure=] and
+defines common algorithms for implementing [=selective disclosure=] where the
+signature scheme does not natively support it.  Two general <em>approaches</em>
+are defined (1) Signed Individual Claims ([=SIC=]) and (2) Salted Hash of Claims
+([=SHoC=]). The size of the signature impacts the overall base and derived proof
+sizes as indicated in [[[VC-DATA-INTEGRITY-1.1#SDApproachTable]]]. For large
+signature sizes the [=SHoC=] approach would be used.
+        </p>
+
+        <p>
+The selective disclosure cryptosuites defined in this specification are  listed
+in  [[[#SDCryptosuiteTable]]]. Note that all selective disclosure cryptosuites
+utilize the advanced features of [[RDF-CANON]].
+        </p>
+        <table id="SDCryptosuiteTable" class="data numbered">
+            <caption><em>Selective Disclosure Cryptosuites.</em> </caption>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>SD Approach</th>
+                <th>Signature Algorithm</th>
+                <th>Signature Length</th>
+                <th>Hash</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>`mldsa44-sd-2024`</td>
+                <td>[=SHoC=]</td>
+                <td>ML-DSA-44</td>
+                <td>2420</td>
+                <td>SHA-256</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`mldsa65-sd-2024`</td>
+                <td>[=SHoC=]</td>
+                <td>ML-DSA-65</td>
+                <td>3309</td>
+                <td>SHA-384</td>
+                <td><a href="#MLDSA_Cryptosuites">ML-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`slhdsa128-sd-2024`</td>
+                <td>[=SHoC=]</td>
+                <td>SLH-DSA-SHA2-128s</td>
+                <td>7856</td>
+                <td>SHA-256</td>
+                <td><a href="#SLHDSA_Cryptosuites">SLH-DSA</a></td>
+              </tr>
+              <tr>
+                <td>`falcon512-sd-2024`</td>
+                <td>[=SIC=] or [=SHoC=]</td>
+                <td>FALCON-512</td>
+                <td>666</td>
+                <td>SHA-256</td>
+                <td><a href="#Falcon_Cryptosuites">FALCON</a></td>
+              </tr>
+              <tr>
+                <td>`sqisign1-sd-2024`</td>
+                <td>[=SIC=] or [=SHoC=]</td>
+                <td>SQISign-I</td>
+                <td>200</td>
+                <td>SHA-256</td>
+                <td><a href="#SQISign_Cryptosuites">SQIsign</a></td>
+              </tr>
+            </tbody>
+          </table>
+
+      </section>
+    </section>
+    <section class="informative" id="SecurityConsiderations">
+      <h2>Security Considerations</h2>
+
+      <p class="advisement">
+Before reading this section, readers are urged to familiarize themselves
+with general security advice provided in the
+<a href="https://www.w3.org/TR/vc-data-integrity/#security-considerations">
+Security Considerations section of the Data Integrity specification</a>.
+      </p>
+
+      <p>
+The following section describes security considerations that developers
+implementing this specification should be aware of in order to create secure
+software or protocols based on verifiable credentials signed using the
+cryptosuites defined here.
+      </p>
+      <section id="SigSecProps">
+        <h3>Signature Security Properties</h3>
+        <p>All signature suites in this specification are designed to satisfy
+either <em>existential unforgeability under chosen-message attacks</em>
+(EUF-CMA) or <em>strong unforgeability under chosen message attacks</em>
+(SUF-CMA) or both as defined below.
+        </p>
+        <p>
+<strong>EUF-CMA</strong> (<em>existential unforgeability under
+chosen message attacks</em>) is usually the minimal security property required
+of a signature scheme. It guarantees that any efficient adversary who has the
+public key
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mi>p</mi>
+            <mi>k</mi>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math> of the signer and received an arbitrary number of signatures on
+messages of its choice (in an adaptive manner):
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mo fence="false" stretchy="false">{</mo>
+            <msub>
+              <mi>m</mi>
+              <mi>i</mi>
+            </msub>
+            <mo>,</mo>
+            <msub>
+              <mi>&#x3C3;</mi>
+              <mi>i</mi>
+            </msub>
+            <msubsup>
+              <mo fence="false" stretchy="false">}</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>N</mi>
+            </msubsup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>,
+cannot output a valid signature
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <msup>
+              <mi>&#x3C3;</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>
+for a new message
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <msup>
+              <mi>m</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo>&#x2209;</mo>
+            <mo fence="false" stretchy="false">{</mo>
+            <msub>
+              <mi>m</mi>
+              <mi>i</mi>
+            </msub>
+            <msubsup>
+              <mo fence="false" stretchy="false">}</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>N</mi>
+            </msubsup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>
+(except with negligible probability). If the attacker outputs a valid
+signature on a new message:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mo stretchy="false">(</mo>
+            <msup>
+              <mi>m</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo>,</mo>
+            <msup>
+              <mi>&#x3C3;</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo stretchy="false">)</mo>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>,
+it is called an <em>existential
+forgery</em>.
+          </p>
+          <p>
+<strong>SUF-CMA</strong> (<em>strong unforgeability under chosen
+message attacks</em>) is a stronger notion than <em>EUF-CMA</em>. It guarantees
+that for any efficient adversary who has the public key
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mi>p</mi>
+            <mi>k</mi>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>
+of the signer and
+received an arbitrary number of signatures on messages of its choice:
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mo fence="false" stretchy="false">{</mo>
+            <msub>
+              <mi>m</mi>
+              <mi>i</mi>
+            </msub>
+            <mo>,</mo>
+            <msub>
+              <mi>&#x3C3;</mi>
+              <mi>i</mi>
+            </msub>
+            <msubsup>
+              <mo fence="false" stretchy="false">}</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>N</mi>
+            </msubsup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>,
+it cannot output a new valid signature pair
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mo stretchy="false">(</mo>
+            <msup>
+              <mi>m</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo>,</mo>
+            <msup>
+              <mi>&#x3C3;</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo stretchy="false">)</mo>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>,
+such that
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
+  <mstyle displaystyle="true" scriptlevel="0">
+    <mrow data-mjx-texclass="ORD">
+      <mtable rowspacing=".5em" columnspacing="1em" displaystyle="true">
+        <mtr>
+          <mtd>
+            <mo stretchy="false">(</mo>
+            <msup>
+              <mi>m</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo>,</mo>
+            <msup>
+              <mi>&#x3C3;</mi>
+              <mo>&#x2217;</mo>
+            </msup>
+            <mo stretchy="false">)</mo>
+            <mo>&#x2209;</mo>
+            <mo fence="false" stretchy="false">{</mo>
+            <msup>
+              <mi>m</mi>
+              <mi>i</mi>
+            </msup>
+            <mo>,</mo>
+            <msup>
+              <mi>&#x3C3;</mi>
+              <mi>i</mi>
+            </msup>
+            <msubsup>
+              <mo fence="false" stretchy="false">}</mo>
+              <mrow data-mjx-texclass="ORD">
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>N</mi>
+            </msubsup>
+          </mtd>
+        </mtr>
+      </mtable>
+    </mrow>
+  </mstyle>
+</math>
+(except with negligible probability). Strong unforgeability implies that an
+adversary not only cannot sign new messages, but also cannot find a new signature
+on an old message. See [[Provable_Ed25519]] for a real world attack that would
+have been circumvented with SUF-CMA security over EUF-CMA security.
+          </p>
+          <p>
+Besides EUF-CMA and SUF-CMA there are additional properties a digital signature
+scheme can possess that may be essential for overall software or protocol
+security depending on the application. These are discussed in [[BUFF]], which is
+also referenced by [[FIPS-204]] and [[FIPS-205]]. These additional properties
+are defined in  [[BUFF]] as:
+<em>exclusive ownership</em>, <em>message-bound signatures</em>, and
+<em>non re-signability</em>.
+          </p>
+          <p>
+<strong>Exclusive Ownership (EO)</strong>: the property that a signature only
+verifies under a single public key. Without this property a system could be
+vunerable to an attack that allows constructing another key pair under which a
+given signature verifies, but never breaks the EUF-CMA property. Such an attack
+is documented in both [[BUFF]] and in [[Provable_Ed25519]] where it is called a
+"key substitution attack".
+          </p>
+          <p>
+<strong>Message-Bound Signatures (MBS)</strong>: the property that a signature
+is only valid for a unique message. This property is key for data integrity and
+all signature schemes chosen here currently support it. From [[BUFF]]:
+"A possible cause can be the presence of weak keys that verify multiple or even
+all messages. The absence of this property can lead to problems in protocols
+that depend on uniqueness properties in the presence of adversarially chosen
+keys."
+          </p>
+          <p>
+<strong>Non Re-signability (NR)</strong>: meaning that one cannot produce a signature
+under another key given a signature for some unknown message m, i.e., that an
+adversary cannot produce a legitimate signature verifying under its public key
+for a message it does not know. See [[BUFF]] for an example of a system that
+could be vulnerable without this property.
+          </p>
+          <p>
+In [[[#SecurityProperties]]] we summarize the known security properties of the
+signature schemes in this specification.
+          </p>
+          <table id="SecurityProperties" class="data numbered">
+            <caption><em>Security Properties of Signature Schemes.</em> </caption>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>EUF-CMA</th>
+            <th>SUF-CMA</th>
+            <th>EO</th>
+            <th>MBS</th>
+            <th>NR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ML-DSA</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>SLH-DSA</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>Unknown</td>
+            <td>Yes</td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td>FALCON<sup>*</sup></td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>SQIsign</td>
+            <td>Yes</td>
+            <td>No</td>
+            <td>Yes</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+        </table>
+        <p class="note">
+Note<sup>*</sup>: This is based on the "third round FALCON" currently used hear
+and according to [[BUFF]] will be updated when FIPS-206 is released.
+        </p>
+      </section>
+
+    </section>
+
+    <section>
+      <h2>Privacy Considerations</h2>
+
+      <p class="advisement">
+Before reading this section, readers are urged to familiarize themselves
+with general privacy advice provided in the
+<a href="https://www.w3.org/TR/vc-data-integrity/#privacy-considerations">
+Privacy Considerations section of the Data Integrity specification</a>.
+      </p>
+
+      <p>
+The following section describes privacy considerations that developers
+implementing this specification should be aware of in order to avoid violating
+privacy assumptions.
+      </p>
+      <section>
+      <h3>Selective and Unlinkable Disclosure</h3>
+
+      <p>
+The cryptographic suites described in this specification do not support
+[=selective disclosure=] or [=unlinkable disclosure=]. If
+[=selective disclosure=] is a desired feature, readers might find the
+[[[?VC-DI-ECDSA]]] specification useful. If [=unlinkable disclosure=] is of
+interest, the [[[?VC-DI-BBS]]] specification provides an unlinkable digital
+signature mechanism.
+      </p>
+      <p class="ednote">
+A relatively efficient selective, but not unlinkable, disclosure
+mechanism can be created by combining the selective disclosure functions
+defined in [[[?VC-DI-ECDSA]]] with the "salted hash" approach of
+<a href="https://www.rfc-editor.org/rfc/rfc9901.html">SD-JWT</a>, if
+there is sufficient interest.
+      </p>
+
+    </section>
+
+    </section>
+    <section class="appendix informative" id="TestVectors">
+      <h2>Test Vectors</h2>
+      <section>
+        <h3>Test Vector Common Inputs</h3>
+        <p>
+Inputs used in two or more test vectors are given in this section. They include
+the unsigned document, general proof options, and cryptographic keys.
+        </p>
+
+        <section>
+          <h4>Unsecured Data Document</h4>
+          <p>
+The common <a>unsecured data document</a> used for generating all test vectors
+that require this input is given below.
+          </p>
+          <pre class="example nohighlight" title="Unsigned Document"
+          data-include="testVectors/inputs/employmentAuth.json"
+          data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>Proof Options</h4>
+          <p>
+A general template for the <em>proof options</em> used by test vectors that
+require this input is given below.
+          </p>
+          <pre class="example nohighlight" title="Proof Options (general)"
+          data-include="testVectors/inputs/proofOptions-general.json"
+          data-include-format="text">
+          </pre>
+          <p>
+For each specific test case the `cryptosuite` and `verificationMethod` fields
+need to be set. For example, for the `slhdsa128-rdfc-2024` cryptosuite using the
+appropriate public key information from section [[[#TestKeys]]] the specific
+proof options is given below.
+          </p>
+          <pre class="example nohighlight" title="Proof Options (slhdsa128-rdfc-2024 example)"
+          data-include="testVectors/inputs/proofOptions-slhdsa128-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+
+        <section id="TestKeys">
+          <h5>Example Cryptographic Keys</h5>
+          <p>
+Cryptographic keys for used to generate output for specific signature suites are
+given below. This includes public and private (secret) keys in hexadeximal
+format and the public key as a `publicKeyMultibase`.
+          </p>
+          <pre class="example nohighlight" title="Private and Public keys for ML-DSA-44 and ML-DSA-65"
+          data-include="testVectors/inputs/KeysMLDSA.json"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Private and Public keys for SLH-DSA-SHA2-128s"
+          data-include="testVectors/inputs/KeysSLHDSA.json"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Private and Public keys for FALCON-512"
+          data-include="testVectors/inputs/KeysFALCON.json"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Private and Public keys for SQIsign-I"
+          data-include="testVectors/inputs/KeysSQIsign.json"
+          data-include-format="text">
+          </pre>
+        </section>
+      </section>
+      <section>
+          <h3>Common Algorithms: Proof Configuration</h3>
+          <p>
+The Proof Configuration algorithm output is dependent on the specific <em>proof
+options</em> as well as the parameters, hence an output test vector for Proof
+Configuration is given for each supported `cryptosuite`.
+          </p>
+        <section>
+          <h4>Proof Configuration (`rdfc`, `sha-256`)</h4>
+          <pre class="example nohighlight" title="Proof Configuration mldsa44-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa44-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration slhdsa128-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-slhdsa128-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration falcon512-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-falcon512-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration sqisign1-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-sqisign1-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h5>Proof Configuration (`rdfc`, `sha-384`)</h5>
+          <pre class="example nohighlight" title="Proof Configuration mldsa65-rdfc-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa65-rdfc-2024.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h5>Proof Configuration (`jcs`)</h5>
+
+          <pre class="example nohighlight" title="Proof Configuration mldsa44-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa44-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration mldsa65-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-mldsa65-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration slhdsa128-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-slhdsa128-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration falcon512-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-falcon512-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+
+          <pre class="example nohighlight" title="Proof Configuration sqisign1-jcs-2024"
+          data-include="testVectors/commonAlgs/proofConfig-sqisign1-jcs-2024.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+      </section>
+      <section>
+        <h3>Common Algorithms: Transform</h3>
+        <p>
+In addition to the common <a>unsecured data document</a> the Transform algorithm
+takes parameters |canonScheme| and |hashName|. Only in the case of |canonScheme|
+equal to `rdfc` does the |hashName| parameter matter. This is reflected in the
+set of Transformation output test vectors given below.
+        </p>
+        <section>
+          <h4>Transform (`rdfc`, `sha-256`)</h4>
+          <pre class="example nohighlight" title="Transform RDFC, SHA-256"
+          data-include="testVectors/commonAlgs/transform-rdfc-sha256.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h5>Transform (`rdfc`, `sha-384`)</h5>
+          <pre class="example nohighlight" title="Transform RDFC, SHA-384"
+          data-include="testVectors/commonAlgs/transform-rdfc-sha384.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h5>Transform (`rdfc`, `sha-512`)</h5>
+          <pre class="example nohighlight" title="Transform RDFC, SHA-512"
+          data-include="testVectors/commonAlgs/transform-rdfc-sha512.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h5>Transform (`jcs`)</h5>
+          <pre class="example nohighlight" title="Transform JCS"
+          data-include="testVectors/commonAlgs/transform-jcs-sha256.txt"
+          data-include-format="text">
+          </pre>
+        </section>
+      </section>
+      <section>
+        <h3>Common Algorithms: Hashing</h3>
+        <p>
+The <em>Hashing</em> algorithm takes as inputs the results of the <em>Proof
+Configuration</em> and <em>Transformation</em> algorithms. Since the <em>Proof
+Configuration</em> algorithm output is cryptosuite specific the <em>Hashing</em>
+algorithm output is given for each cryptosuite test case. The <em>Hashing</em>
+output for each cryptosuite test case is given in hexadecimal format below.
+        </p>
+        <p class="note">
+The first half of the hexadecimal <em>Hashing</em> result is the hash of the
+output of the <em>Proof Configuration</em> algorithm, while the second half of
+the hexidecimal value is the hash of the output from the <em>Transformation</em>
+algorithm and both can be useful information when debugging.
+        </p>
+        <pre class="example nohighlight" title="Hashing (combined)"
+        data-include="testVectors/commonAlgs/hashing-combined.json"
+        data-include-format="text">
+        </pre>
+      </section>
+
+      <section id="TV-Create-Proof">
+        <h3>Create Proof</h3>
+        <p>
+The <em>Create Proof</em> algorithm output is cryptosuite specific and uses the
+outputs of the <em>Proof Configuration</em>, <em>Transformation</em>,
+<em>Hashing</em>, and <em>Proof Serialization</em> algorithms. The output for
+each cryptosuite test case is given below.
+        </p>
+        <p class="note">
+The output of the <em>Proof Serialization</em> common algorithm is not given
+separately since it is contained in the `proofValue` attribute in the following
+examples and can be quite lengthy for some quantum safe signature algorithms.
+        </p>
+        <section>
+          <h4>Cryptosuite `mldsa44-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa44-rdfc-2024`"
+          data-include="testVectors/mldsa44-rdfc-2024/signed-mldsa44-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa44-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa44-jcs-2024`"
+          data-include="testVectors/mldsa44-jcs-2024/signed-mldsa44-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa65-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa65-rdfc-2024`"
+          data-include="testVectors/mldsa65-rdfc-2024/signed-mldsa65-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `mldsa65-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `mldsa65-jcs-2024`"
+          data-include="testVectors/mldsa65-jcs-2024/signed-mldsa65-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `slhdsa128-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `slhdsa128-rdfc-2024`"
+          data-include="testVectors/slhdsa128-rdfc-2024/signed-slhdsa128-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `slhdsa128-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `slhdsa128-jcs-2024`"
+          data-include="testVectors/slhdsa128-jcs-2024/signed-slhdsa128-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `falcon512-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `falcon512-rdfc-2024`"
+          data-include="testVectors/falcon512-rdfc-2024/signed-falcon512-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `falcon512-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `falcon512-jcs-2024`"
+          data-include="testVectors/falcon512-jcs-2024/signed-falcon512-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+
+        <section>
+          <h4>Cryptosuite `sqisign1-rdfc-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `sqisign1-rdfc-2024`"
+          data-include="testVectors/sqisign1-rdfc-2024/signed-sqisign1-rdfc-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+        <section>
+          <h4>Cryptosuite `sqisign1-jcs-2024`</h4>
+          <pre class="example nohighlight" title="Signed credential `sqisign1-jcs-2024`"
+          data-include="testVectors/sqisign1-jcs-2024/signed-sqisign1-jcs-2024.json"
+          data-include-format="text">
+          </pre>
+        </section>
+      </section>
+      <section id="PQC-SD-TV">
+        <h3>Quantum Safe Selective Disclosure</h3>
+        <p>
+The Quantum-Safe-SD cryptosuites of [[[#SDCryptosuiteTable]]] use the
+[=SHoC=] approach of [[VC-DATA-INTEGRITY-1.1]], with the salted hashes of the
+non-mandatory <em>claims</em> aggregated in a Merkle tree. The test vectors in
+this section follow the algorithms of
+[[[VC-DATA-INTEGRITY-1.1#create-base-proof]]] and
+[[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]]. They use the same set of common
+inputs described in [[[#test-vector-common-inputs]]], this includes the
+<em>unsigned document</em>, <em>proof options</em> and the example keys for
+ML-DSA-44, ML-DSA-65, SLH-DSA-SHA2-128s, and FALCON-512.
+        </p>
+        <p>
+Each cryptosuite uses the hash given in [[[#SDCryptosuiteTable]]] throughout:
+for RDF canonicalization (the hash algorithm of RDFC-1.0), the
+<em>proofHash</em> and <em>mandatoryHash</em>, the HMAC that shuffles the
+blank node identifiers, the salt derivation, and the Merkle tree. Salts are
+half the hash output length. The outputs that do not depend on the signature
+algorithm are therefore common to the cryptosuites that use the same hash, and
+are shown separately for SHA-256 (`mldsa44-sd-2024`, `slhdsa128-sd-2024`,
+`falcon512-sd-2024`, and `sqisign1-sd-2024`) and SHA-384 (`mldsa65-sd-2024`).
+        </p>
+
+        <section>
+          <h4>Selective Disclosure Common Inputs</h4>
+          <p>
+For the base proof transformation of
+[[[VC-DATA-INTEGRITY-1.1#TransformSD]]], the example mandatory information
+specified by the issuer is given via an array of JSON pointers as shown below.
+          </p>
+          <pre class="example nohighlight" title="Mandatory Pointers" data-include="testVectors/inputs/employMandatory.json"
+          data-include-format="text"></pre>
+          <p>
+An HMAC key is used to shuffle the blank node identifiers of the transformed
+document. Its length is the hash output length. We use the following HMAC keys
+for the SHA-256 and the SHA-384 selective disclosure test vectors.
+          </p>
+          <pre class="example nohighlight" title="HMAC Key" data-include="testVectors/inputs/HMACKey.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="HMAC Key, SHA-384" data-include="testVectors/inputs/HMACKey384.json"
+          data-include-format="text"></pre>
+          <p>
+The salts for the salted hashes are derived from a salt seed using
+[[[VC-DATA-INTEGRITY-1.1#DeriveSaltsSD]]]. We use the following salt seeds,
+each the hash output length, for the SHA-256 and the SHA-384 selective
+disclosure test vectors.
+          </p>
+          <pre class="example nohighlight" title="Salt Seed" data-include="testVectors/inputs/SaltSeed.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Salt Seed, SHA-384" data-include="testVectors/inputs/SaltSeed384.json"
+          data-include-format="text"></pre>
+          <p class="warning">
+The salt seeds above were chosen so that these test vectors can be reproduced.
+[[[VC-DATA-INTEGRITY-1.1#MerkleizeSD]]] requires a fresh salt seed, generated
+with a cryptographically secure random number generator, for every base proof.
+Reusing a salt seed, or using a predictable one, can compromise the security of
+the credential, e.g., leaking data on undisclosed <em>claims</em>.
+          </p>
+          <p>
+To create the derived proof in [[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]],
+the holder indicates what, if anything else, they wish to reveal to the
+verifier by specifying JSON pointers for selective disclosure. The example
+selective pointers are shown below:
+          </p>
+          <pre class="example nohighlight" title="Selective Disclosure Pointers" data-include="testVectors/inputs/employSelective.json"
+          data-include-format="text"></pre>
+        </section>
+
+        <section>
+          <h4>SD Base Common Outputs</h4>
+          <p>
+The outputs in this section are for the cryptosuites that use SHA-256. The
+results of [[[VC-DATA-INTEGRITY-1.1#TransformSD]]] depend on the document,
+HMAC key, hash, and mandatory pointers but not the specific signature algorithm. The
+result contains appropriately modified maps of mandatory and non-mandatory
+<em>claims</em> in N-Quad format as shown below.
+          </p>
+          <pre class="example nohighlight" title="SD Base Transform" data-include="testVectors/pqc-sd/common-outputs/addBaseTransform.json"
+          data-include-format="text"></pre>
+
+          <p>
+[[[VC-DATA-INTEGRITY-1.1#HashSD]]] computes a cryptosuite specific
+<em>proofHash</em>, shown in [[[#sd-base-signature-specific-outputs]]], and a
+cryptosuite independent <em>mandatoryHash</em> over the mandatory
+<em>claims</em>, shown below.
+          </p>
+          <pre class="example nohighlight" title="SD Base Mandatory Hash" data-include="testVectors/pqc-sd/common-outputs/addMandatoryHash.json"
+          data-include-format="text"></pre>
+
+          <p>
+[[[VC-DATA-INTEGRITY-1.1#MerkleizeSD]]] sets the <em>treeSize</em> to the
+number of non-mandatory <em>claims</em> and derives one salt for each of them
+from the salt seed using [[[VC-DATA-INTEGRITY-1.1#DeriveSaltsSD]]]. The salts
+are shown below.
+          </p>
+          <pre class="example nohighlight" title="SD Base Salts" data-include="testVectors/pqc-sd/common-outputs/addSalts.json"
+          data-include-format="text"></pre>
+
+          <p>
+Each non-mandatory <em>claim</em> is then hashed together with its salt to
+give a leaf hash, and the leaf hashes are aggregated into a Merkle tree using
+[[[VC-DATA-INTEGRITY-1.1#MTH]]]. The leaf hashes and the resulting
+<em>merkleRoot</em> are shown below. Neither the salts nor the leaf hashes are
+included in the base proof; the holder recomputes them from the salt seed.
+          </p>
+          <pre class="example nohighlight" title="SD Base Merkle Tree" data-include="testVectors/pqc-sd/common-outputs/addMerkleData.json"
+          data-include-format="text"></pre>
+        </section>
+
+        <section>
+          <h4>SD Base Common Outputs, SHA-384</h4>
+          <p>
+The same steps for `mldsa65-sd-2024`, which uses SHA-384, with the SHA-384 HMAC
+key and salt seed. In this example, RDFC-1.0 with SHA-384 assigns the
+canonical blank node identifiers differently than with SHA-256, but the HMAC
+shuffle happens to map them back to the same identifiers, so the transformed
+N-Quads are the same as for SHA-256. The <em>mandatoryHash</em>, the 24-byte
+salts, the leaf hashes, and the <em>merkleRoot</em> all differ.
+          </p>
+          <pre class="example nohighlight" title="SD Base Transform, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/addBaseTransform.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Mandatory Hash, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/addMandatoryHash.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Salts, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/addSalts.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="SD Base Merkle Tree, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/addMerkleData.json"
+          data-include-format="text"></pre>
+        </section>
+
+        <section>
+          <h4>SD Base Signature Specific Outputs</h4>
+          <p>
+The cryptosuite specific outputs of the base proof start with the
+<em>proofHash</em> from [[[VC-DATA-INTEGRITY-1.1#HashSD]]]. In
+[[[VC-DATA-INTEGRITY-1.1#SerializeBase-SHoC]]], the data that is signed,
+<em>toSign</em>, is the concatenation of the <em>proofHash</em>, the
+<em>mandatoryHash</em>, the <em>treeSize</em> encoded as an 8-byte big-endian
+unsigned integer, and the <em>merkleRoot</em>. These values are summarized
+below.
+          </p>
+          <pre class="example nohighlight" title="SD Base Hashing proofConfigs" data-include="testVectors/pqc-sd/specificHashes.json"
+          data-include-format="text"></pre>
+
+          <p>
+The result of [[[VC-DATA-INTEGRITY-1.1#SerializeBase-SHoC]]] is integrated
+into the final output of [[[VC-DATA-INTEGRITY-1.1#create-base-proof]]] for each
+of the example cryptosuites as shown below. The signature values in hex are
+shown in [[[#example-pqc-signatures]]].
+          </p>
+          <pre class="example nohighlight" title="mldsa44-sd-2024 Base" data-include="testVectors/pqc-sd/mldsa44-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="mldsa65-sd-2024 Base" data-include="testVectors/pqc-sd/mldsa65-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="slhdsa128-sd-2024 Base" data-include="testVectors/pqc-sd/slhdsa128-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="falcon512-sd-2024 Base" data-include="testVectors/pqc-sd/falcon512-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="sqisign1-sd-2024 Base" data-include="testVectors/pqc-sd/sqisign1-sd-2024/addSignedSDBase.json"
+          data-include-format="text"></pre>
+          <p class="note">
+The signature values shown here were generated deterministically, so that the
+test vectors can be reproduced. Implementations generally use randomized
+signing and will produce different signature values. You can <em>verify</em> a signature value against its
+corresponding input <em>message</em>, but you cannot compare two signature
+values to validate these test vectors, i.e., your generated signature value can
+be valid, while differing from what is presented here.
+          </p>
+        </section>
+
+        <section>
+          <h4>SD Derive Common Outputs</h4>
+
+          <p>
+The holder starts with [[[VC-DATA-INTEGRITY-1.1#CreateDisclosureData]]], based
+on the <em>document</em>, <em>base proof</em>, and <em>selective
+pointers</em>. In [[[VC-DATA-INTEGRITY-1.1#SerializeDerived-SHoC]]], the
+holder sets the <em>leafIndexes</em> to the positions of the disclosed
+non-mandatory <em>claims</em>, recomputes all the salts and leaf hashes from
+the salt seed, and creates a <em>subtreeProof</em> using
+[[[VC-DATA-INTEGRITY-1.1#CreateSubtreeProof]]]. Only the salts of the
+disclosed <em>claims</em>, the <em>filteredSalts</em>, are included in the
+derived proof. Except for the <em>signature</em>, the values that go into the
+derived proof are common across the cryptosuites that use SHA-256 and are
+shown below.
+          </p>
+          <pre class="example nohighlight" title="Derived Proof Data - Common" data-include="testVectors/pqc-sd/common-outputs/derivedDisclosure.json"
+          data-include-format="text"></pre>
+
+          <p>
+The same <em>subtreeProof</em> is shown below with the name of the tree node
+each value belongs to, as computed by
+[[[VC-DATA-INTEGRITY-1.1#ComputeTreeShape]]]. A node named `N_a_b` is the root
+of the subtree covering leaves `a` through `b` − 1, and `Leafj` is the leaf hash
+of leaf `j`. With 20 leaves and leaves 0, 1, 8, 13, 14, and 15 disclosed, the
+proof contains, in left-to-right order, the root of each largest subtree with
+no disclosed leaves.
+          </p>
+          <pre class="example nohighlight" title="Subtree Proof with Node Names" data-include="testVectors/pqc-sd/common-outputs/derivedSubtreeProof.json"
+          data-include-format="text"></pre>
+
+          <pre class="example nohighlight" title="Unsigned Revealed Document" data-include="testVectors/pqc-sd/common-outputs/derivedUnsignedReveal.json"
+          data-include-format="text"></pre>
+        </section>
+
+        <section>
+          <h4>SD Derive Common Outputs, SHA-384</h4>
+          <p>
+The derived proof values for `mldsa65-sd-2024`, other than the
+<em>signature</em>, are shown below. The disclosed leaves and the shape of the
+<em>subtreeProof</em> are the same as for SHA-256, but the salts are 24 bytes
+and the <em>subtreeProof</em> values are 48 bytes. The unsigned revealed
+document does not depend on the hash and is the same as for SHA-256.
+          </p>
+          <pre class="example nohighlight" title="Derived Proof Data - Common, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/derivedDisclosure.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="Subtree Proof with Node Names, SHA-384" data-include="testVectors/pqc-sd/common-outputs-sha384/derivedSubtreeProof.json"
+          data-include-format="text"></pre>
+        </section>
+        <section>
+          <h4>SD Derive Signature Specific Outputs</h4>
+
+          <p>
+The <em>signature</em> recovered from the base proof and included in the
+derived proof is shown below, where we have aggregated the different
+<em>signature</em> values.
+          </p>
+          <pre class="example nohighlight" title="PQC Signatures" data-include="testVectors/pqc-sd/specificSignatures.json"
+          data-include-format="text"></pre>
+
+          <p>
+The final output, i.e., the signed derived document, from
+[[[VC-DATA-INTEGRITY-1.1#add-derived-proof]]] for each of our example
+cryptosuites is shown below.
+          </p>
+          <pre class="example nohighlight" title="mldsa44-sd-2024 Derived" data-include="testVectors/pqc-sd/mldsa44-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="mldsa65-sd-2024 Derived" data-include="testVectors/pqc-sd/mldsa65-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="slhdsa128-sd-2024 Derived" data-include="testVectors/pqc-sd/slhdsa128-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="falcon512-sd-2024 Derived" data-include="testVectors/pqc-sd/falcon512-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+          <pre class="example nohighlight" title="sqisign1-sd-2024 Derived" data-include="testVectors/pqc-sd/sqisign1-sd-2024/derivedRevealDocument.json"
+          data-include-format="text"></pre>
+        </section>
+
+      <!-- End  of SD Test Vector  Section -->
+      </section>
+    </section>
+
+    <section class="informative">
+      <h2>Revision History</h2>
+
+      <p>
+This section contains the substantive changes that have been made to this
+specification over time.
+      </p>
+
+      <p>
+Added cryptosuite algorithms for Stateless Hash-Based Signatures, Falcon, and SQISign.
+      </p>
+
+    </section>
+
+  </body>
+</html>
