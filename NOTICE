@@ -1,0 +1,23 @@
+w3c-pq-check
+Copyright 2026 holistis (github.com/holistis)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE),
+except for the directory input/, which is described below.
+
+The directory input/ contains unchanged copies of test vectors and of the
+specification source (index.html) from the pull request "Add ML-DSA-65, Update
+ML-DSA and SLH-DSA test vectors" (PR 51) of w3c/vc-di-quantum-resistant, taken
+from the head commit 34a44841217963934360f1d06df7703d5df85b1a of the fork
+Wind4Greg/vc-di-quantum-resistant. The files are not modified. They remain
+under the licence of that project. The project states its licences in
+LICENSE.md in that repository (W3C Software and Document License for reports,
+Apache 2.0 for contributions to software). This repository does not decide
+which of them covers a given file.
+
+Paths and git blob ids of every copied file are listed in INPUT-SOURCE.txt.
+SHA-256 values are listed in input/INPUT-MANIFEST.sha256. That one file is
+ours and is covered by the Apache License.
+
+The pinned dependency @noble/post-quantum 0.7.1 (MIT licence, with its own
+dependencies) is installed from the npm registry into tools/node_modules and is
+not part of this repository.

@@ -204,39 +204,39 @@ export function checkVector(suite, ctx = {}) {
     };
 
     if (!ctx.fast) {
-    // Determinism: sign again with the published secret key in deterministic mode.
-    const again = nobleSignDeterministic(alg, secretKey, hashData);
-    const idx = firstDiff(again, sig);
-    r.deterministicResign = { implementation: 'noble extraEntropy=false', equalToPublished: idx === -1, firstDifferingByte: idx, resignBytes: again.length };
-    r.deterministicResignVerifiesNode = nodeVerify(alg, publicKey, hashData, again);
+      // Determinism: sign again with the published secret key in deterministic mode.
+      const again = nobleSignDeterministic(alg, secretKey, hashData);
+      const idx = firstDiff(again, sig);
+      r.deterministicResign = { implementation: 'noble extraEntropy=false', equalToPublished: idx === -1, firstDifferingByte: idx, resignBytes: again.length };
+      r.deterministicResignVerifiesNode = nodeVerify(alg, publicKey, hashData, again);
 
-    // node:crypto signs in the hedged mode only. Check cross verification and that its output is randomized.
-    const nodeSecret = alg.startsWith('ML-DSA') ? hexToBytes(keyFile.secretSeedHex) : secretKey;
-    const n1 = nodeSign(alg, nodeSecret, hashData);
-    const n2 = nodeSign(alg, nodeSecret, hashData);
-    r.nodeSigning = {
-      sigVerifiesNode: nodeVerify(alg, publicKey, hashData, n1),
-      sigVerifiesNoble: nobleVerify(alg, publicKey, hashData, n1),
-      twoSignaturesDiffer: !eqBytes(n1, n2),
-      equalToPublished: eqBytes(n1, sig),
-    };
+      // node:crypto signs in the hedged mode only. Check cross verification and that its output is randomized.
+      const nodeSecret = alg.startsWith('ML-DSA') ? hexToBytes(keyFile.secretSeedHex) : secretKey;
+      const n1 = nodeSign(alg, nodeSecret, hashData);
+      const n2 = nodeSign(alg, nodeSecret, hashData);
+      r.nodeSigning = {
+        sigVerifiesNode: nodeVerify(alg, publicKey, hashData, n1),
+        sigVerifiesNoble: nobleVerify(alg, publicKey, hashData, n1),
+        twoSignaturesDiffer: !eqBytes(n1, n2),
+        equalToPublished: eqBytes(n1, sig),
+      };
 
-    // Extra, same library family as node:crypto: OpenSSL command line, deterministic mode.
-    if (ctx.opensslVersion) {
-      try {
-        const o = opensslSignDeterministic(alg, nodeSecret, hashData);
-        r.opensslDeterministic = {
-          version: ctx.opensslVersion,
-          equalToPublished: eqBytes(o, sig),
-          firstDifferingByte: firstDiff(o, sig),
-          verifiesOpenssl: opensslVerify(alg, publicKey, hashData, sig),
-        };
-      } catch (e) {
-        r.opensslDeterministic = { version: ctx.opensslVersion, error: e.message };
+      // Extra, same library family as node:crypto: OpenSSL command line, deterministic mode.
+      if (ctx.opensslVersion) {
+        try {
+          const o = opensslSignDeterministic(alg, nodeSecret, hashData);
+          r.opensslDeterministic = {
+            version: ctx.opensslVersion,
+            equalToPublished: eqBytes(o, sig),
+            firstDifferingByte: firstDiff(o, sig),
+            verifiesOpenssl: opensslVerify(alg, publicKey, hashData, sig),
+          };
+        } catch (e) {
+          r.opensslDeterministic = { version: ctx.opensslVersion, error: e.message };
+        }
+      } else {
+        r.opensslDeterministic = { skipped: 'openssl command line not found' };
       }
-    } else {
-      r.opensslDeterministic = { skipped: 'openssl command line not found' };
-    }
     }
   }
   r.issuerIdEqualsVerificationMethodDid = unsigned.issuer?.id === vm;
