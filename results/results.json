@@ -1,0 +1,494 @@
+{
+  "tool": {
+    "node": "v24.22.3",
+    "nodeOpenssl": "3.5.9",
+    "noblePostQuantum": "0.7.1",
+    "opensslCli": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+  },
+  "keys": {
+    "mldsa44": {
+      "alg": "ML-DSA-44",
+      "multibaseCodes": {
+        "public": 4624,
+        "secret": 4887,
+        "seed": 4890
+      },
+      "codesMatchSpec": true,
+      "sizesMatchSpec": true,
+      "multibaseEqualsHex": true,
+      "seedDerivesPublicNoble": true,
+      "seedDerivesSecretNoble": true,
+      "seedDerivesPublicNode": true,
+      "seedHex": "34fff16a38ace62318eb9cfc7e6bd966f136186152849b235ccc3e0d34095eb8"
+    },
+    "mldsa65": {
+      "alg": "ML-DSA-65",
+      "multibaseCodes": {
+        "public": 4625,
+        "secret": 4888,
+        "seed": 4891
+      },
+      "codesMatchSpec": true,
+      "sizesMatchSpec": true,
+      "multibaseEqualsHex": true,
+      "seedDerivesPublicNoble": true,
+      "seedDerivesSecretNoble": true,
+      "seedDerivesPublicNode": true,
+      "seedHex": "34fff16a38ace62318eb9cfc7e6bd966f136186152849b235ccc3e0d34095eb8"
+    },
+    "slh128s": {
+      "alg": "SLH-DSA-SHA2-128s",
+      "multibaseCodes": {
+        "public": 4640,
+        "secret": 4893
+      },
+      "codesMatchSpec": true,
+      "sizesMatchSpec": true,
+      "multibaseEqualsHex": true,
+      "publicIsTailOfSecret": true,
+      "keygenFromFirst48BytesDerivesPublic": true,
+      "keygenFromFirst48BytesDerivesSecret": true
+    },
+    "sameSeedForMldsa44AndMldsa65": true
+  },
+  "vectors": [
+    {
+      "suite": "mldsa44-jcs-2024",
+      "alg": "ML-DSA-44",
+      "canon": "jcs",
+      "hash": "sha256",
+      "canonicalizationRecomputed": true,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 2420,
+        "expectedBytes": 2420,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "76bf46e6029d83c67fac596744bc04e6ad43c157b8c5d23418cfd8f0cb74df296ca388adaff807c71d063f666548493ba60c8c0fa109b3dd1e2564d61abe09cc",
+        "bytes": 64,
+        "bytesExpected": 64
+      },
+      "intermediates": {
+        "proofConfigBytesEqualPublishedFile": true,
+        "transformedBytesEqualPublishedFile": true,
+        "proofConfigHashEqualsPublished": true,
+        "transformedHashEqualsPublished": true,
+        "combinedEqualsPublished": true,
+        "ownProofConfigHash": "76bf46e6029d83c67fac596744bc04e6ad43c157b8c5d23418cfd8f0cb74df29",
+        "ownTransformedHash": "6ca388adaff807c71d063f666548493ba60c8c0fa109b3dd1e2564d61abe09cc"
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 64,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 2420
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    },
+    {
+      "suite": "mldsa44-rdfc-2024",
+      "alg": "ML-DSA-44",
+      "canon": "rdfc",
+      "hash": "sha256",
+      "canonicalizationRecomputed": false,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 2420,
+        "expectedBytes": 2420,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "90e0d004eed68d2cb8955e9be69afef5b356038152720f57713c3105e1d2535003f59e5b04ab575b1172cb684f22eede72f0e9033e0b5c67d0e2506768d6ce11",
+        "bytes": 64,
+        "bytesExpected": 64
+      },
+      "intermediates": {
+        "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
+        "hashOfPublishedTransformTextEqualsPublishedHash": true
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 64,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 2420
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    },
+    {
+      "suite": "mldsa65-jcs-2024",
+      "alg": "ML-DSA-65",
+      "canon": "jcs",
+      "hash": "sha384",
+      "canonicalizationRecomputed": true,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 3309,
+        "expectedBytes": 3309,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "dfef4db0d535feea7950b3f92235f822c2ea4dd83df52692fd27f608a4f3ddf9c18ed692795e687a2e8361dbd37228ccaa62b18bff16f29dc9a0b807f7ba036f503e685b2e7d9b64788a0ce7c54b0572e0a44795f9a6c2bc390f4933a60f6165",
+        "bytes": 96,
+        "bytesExpected": 96
+      },
+      "intermediates": {
+        "proofConfigBytesEqualPublishedFile": true,
+        "transformedBytesEqualPublishedFile": true,
+        "proofConfigHashEqualsPublished": true,
+        "transformedHashEqualsPublished": true,
+        "combinedEqualsPublished": true,
+        "ownProofConfigHash": "dfef4db0d535feea7950b3f92235f822c2ea4dd83df52692fd27f608a4f3ddf9c18ed692795e687a2e8361dbd37228cc",
+        "ownTransformedHash": "aa62b18bff16f29dc9a0b807f7ba036f503e685b2e7d9b64788a0ce7c54b0572e0a44795f9a6c2bc390f4933a60f6165"
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 96,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 3309
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    },
+    {
+      "suite": "mldsa65-rdfc-2024",
+      "alg": "ML-DSA-65",
+      "canon": "rdfc",
+      "hash": "sha384",
+      "canonicalizationRecomputed": false,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 3309,
+        "expectedBytes": 3309,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "9a5e8600b6c711006331fac73ff7ae66a2736f38b830c339db94db40d359e26e964a6c88ec57d700153efa027168ec131033878f36ffb458c6495fec9c8814dad5215aad131041e6667db28fef6ea718d0de0eb4546bf527746ad2bc908a4320",
+        "bytes": 96,
+        "bytesExpected": 96
+      },
+      "intermediates": {
+        "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
+        "hashOfPublishedTransformTextEqualsPublishedHash": true
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 96,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 3309
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    },
+    {
+      "suite": "slhdsa128-jcs-2024",
+      "alg": "SLH-DSA-SHA2-128s",
+      "canon": "jcs",
+      "hash": "sha256",
+      "canonicalizationRecomputed": true,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 7856,
+        "expectedBytes": 7856,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "1c47df127b82d8fe79067b2fb91803049e12b84ca664610c54c0d84aa7a273b56ca388adaff807c71d063f666548493ba60c8c0fa109b3dd1e2564d61abe09cc",
+        "bytes": 64,
+        "bytesExpected": 64
+      },
+      "intermediates": {
+        "proofConfigBytesEqualPublishedFile": true,
+        "transformedBytesEqualPublishedFile": true,
+        "proofConfigHashEqualsPublished": true,
+        "transformedHashEqualsPublished": true,
+        "combinedEqualsPublished": true,
+        "ownProofConfigHash": "1c47df127b82d8fe79067b2fb91803049e12b84ca664610c54c0d84aa7a273b5",
+        "ownTransformedHash": "6ca388adaff807c71d063f666548493ba60c8c0fa109b3dd1e2564d61abe09cc"
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 64,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 7856
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    },
+    {
+      "suite": "slhdsa128-rdfc-2024",
+      "alg": "SLH-DSA-SHA2-128s",
+      "canon": "rdfc",
+      "hash": "sha256",
+      "canonicalizationRecomputed": false,
+      "unsignedEqualsInputDocument": true,
+      "verificationMethodIsKeyFilePublicKey": true,
+      "verificationMethodCodeMatchesAlg": true,
+      "proofOptions": {
+        "cryptosuiteIsSuiteName": true,
+        "type": "DataIntegrityProof",
+        "proofPurpose": "assertionMethod",
+        "created": "2023-02-24T23:36:38Z",
+        "keys": [
+          "type",
+          "cryptosuite",
+          "created",
+          "verificationMethod",
+          "proofPurpose"
+        ]
+      },
+      "proofValue": {
+        "header": "u",
+        "decodedBytes": 7856,
+        "expectedBytes": 7856,
+        "lengthMatchesSpec": true
+      },
+      "publishedHash": {
+        "hex": "c4323e7305c39a6256fc7827a195d66b1b4fbfbb0d299de11caa4a7d672562d803f59e5b04ab575b1172cb684f22eede72f0e9033e0b5c67d0e2506768d6ce11",
+        "bytes": 64,
+        "bytesExpected": 64
+      },
+      "intermediates": {
+        "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
+        "hashOfPublishedTransformTextEqualsPublishedHash": true
+      },
+      "hashesEqualPublished": true,
+      "signedDataBytes": 64,
+      "verify": {
+        "nodeCrypto": true,
+        "noble": true
+      },
+      "negativeControls": {
+        "flippedSignatureBitRejected": true,
+        "flippedMessageBitRejected": true,
+        "swappedHalvesRejected": true
+      },
+      "deterministicResign": {
+        "implementation": "noble extraEntropy=false",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "resignBytes": 7856
+      },
+      "deterministicResignVerifiesNode": true,
+      "nodeSigning": {
+        "sigVerifiesNode": true,
+        "sigVerifiesNoble": true,
+        "twoSignaturesDiffer": true,
+        "equalToPublished": false
+      },
+      "opensslDeterministic": {
+        "version": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+        "equalToPublished": true,
+        "firstDifferingByte": -1,
+        "verifiesOpenssl": true
+      },
+      "issuerIdEqualsVerificationMethodDid": false,
+      "verificationMethodHasFragment": false
+    }
+  ]
+}

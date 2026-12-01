@@ -1,0 +1,15 @@
+{
+  "name": "w3c-pq-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent check of the signed test vectors in w3c/vc-di-quantum-resistant PR 51 at a pinned commit.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=24.8.0" },
+  "scripts": {
+    "setup": "npm ci --prefix tools",
+    "check": "node src/check.mjs --json results/results.json",
+    "test": "node --test \"test/*.test.mjs\"",
+    "spec-notes": "node src/spec-notes.mjs"
+  }
+}
