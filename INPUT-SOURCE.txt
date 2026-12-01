@@ -23,3 +23,4 @@ d63365adf3671ecd31cb02f3495e9447c269fb65  testVectors/mldsa44-jcs-2024/signed-ml
 b2aa415a293381b47988b264e5448ae2ac1a61a8  testVectors/mldsa65-rdfc-2024/signed-mldsa65-rdfc-2024.json
 98dfc13ec808f009aba82d4d5e44642c12493ffa  testVectors/slhdsa128-jcs-2024/signed-slhdsa128-jcs-2024.json
 867aee58b5b39703801dcbb7477d881de4d6dbfb  testVectors/slhdsa128-rdfc-2024/signed-slhdsa128-rdfc-2024.json
+4036e78f1047bf6f6d6aa85e68772594e7ed24db  testVectors/commonAlgs/transform-rdfc-sha384.txt
