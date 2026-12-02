@@ -129,6 +129,8 @@ for (const suite of SUITES) {
     assert.equal(r.verify.noble, true);
     assert.deepEqual(r.negativeControls, { flippedSignatureBitRejected: true, flippedMessageBitRejected: true, swappedHalvesRejected: true });
     assert.equal(r.deterministicResign.equalToPublished, true);
+    assert.equal(r.deterministicResign.secondRunEqualsFirst, true);
+    if (suite.alg.startsWith('ML-DSA')) assert.equal(r.deterministicResign.seedDerivedKeyGivesSameSignature, true);
     assert.equal(r.deterministicResignVerifiesNode, true);
     // node:crypto only signs in the hedged mode: its output verifies but is not the published bytes
     assert.equal(r.nodeSigning.sigVerifiesNode, true);

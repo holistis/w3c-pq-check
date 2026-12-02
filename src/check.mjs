@@ -231,6 +231,13 @@ export function checkVector(suite, ctx = {}) {
       const idx = firstDiff(again, sig);
       r.deterministicResign = { implementation: 'noble extraEntropy=false', equalToPublished: idx === -1, firstDifferingByte: idx, resignBytes: again.length };
       r.deterministicResignVerifiesNode = nodeVerify(alg, publicKey, hashData, again);
+      // Two more experiments that separate "deterministic" from "equal by luck of the key form":
+      // a second deterministic signature, and (ML-DSA) one made with the key re-derived from the seed.
+      r.deterministicResign.secondRunEqualsFirst = eqBytes(nobleSignDeterministic(alg, secretKey, hashData), again);
+      if (alg.startsWith('ML-DSA')) {
+        const fromSeed = nobleKeygen(alg, hexToBytes(keyFile.secretSeedHex)).secretKey;
+        r.deterministicResign.seedDerivedKeyGivesSameSignature = eqBytes(nobleSignDeterministic(alg, fromSeed, hashData), sig);
+      }
 
       // node:crypto signs in the hedged mode only. Check cross verification and that its output is randomized.
       const nodeSecret = alg.startsWith('ML-DSA') ? hexToBytes(keyFile.secretSeedHex) : secretKey;

@@ -109,7 +109,9 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 2420
+        "resignBytes": 2420,
+        "secondRunEqualsFirst": true,
+        "seedDerivedKeyGivesSameSignature": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
@@ -181,7 +183,9 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 2420
+        "resignBytes": 2420,
+        "secondRunEqualsFirst": true,
+        "seedDerivedKeyGivesSameSignature": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
@@ -256,7 +260,9 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 3309
+        "resignBytes": 3309,
+        "secondRunEqualsFirst": true,
+        "seedDerivedKeyGivesSameSignature": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
@@ -328,7 +334,9 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 3309
+        "resignBytes": 3309,
+        "secondRunEqualsFirst": true,
+        "seedDerivedKeyGivesSameSignature": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
@@ -403,7 +411,8 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 7856
+        "resignBytes": 7856,
+        "secondRunEqualsFirst": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
@@ -475,7 +484,8 @@
         "implementation": "noble extraEntropy=false",
         "equalToPublished": true,
         "firstDifferingByte": -1,
-        "resignBytes": 7856
+        "resignBytes": 7856,
+        "secondRunEqualsFirst": true
       },
       "deterministicResignVerifiesNode": true,
       "nodeSigning": {
