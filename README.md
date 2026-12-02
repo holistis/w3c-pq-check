@@ -28,7 +28,7 @@ and network access once, for the pinned npm package.
 
     npm run setup && npm run check
 
-Then run the tests, which include the planted fault tests (about 15 seconds):
+Then run the tests, which include the planted fault tests (under a minute):
 
     npm test
 
