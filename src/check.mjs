@@ -44,6 +44,20 @@ export function firstDiff(a, b) {
   for (let i = 0; i < n; i++) if (a[i] !== b[i]) return i;
   return a.length === b.length ? -1 : n;
 }
+function rdfcConfigCarriesOptions(text, o) {
+  const want = [
+    `<http://purl.org/dc/terms/created> "${o.created}"^^<http://www.w3.org/2001/XMLSchema#dateTime> .`,
+    `<http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/security#DataIntegrityProof> .`,
+    `<https://w3id.org/security#cryptosuite> "${o.cryptosuite}"^^<https://w3id.org/security#cryptosuiteString> .`,
+    `<https://w3id.org/security#proofPurpose> <https://w3id.org/security#${o.proofPurpose}> .`,
+    `<https://w3id.org/security#verificationMethod> <${o.verificationMethod}> .`,
+  ];
+  // canonical N-Quads end every line, the last one too, with a line feed
+  if (!text.endsWith('\n')) return false;
+  const lines = text.slice(0, -1).split('\n');
+  return lines.length === want.length && want.every((w, i) => lines[i] === '_:c14n0 ' + w);
+}
+
 function flipBit(bytes, index = 0) {
   const out = Uint8Array.from(bytes);
   out[index] ^= 1;
@@ -124,7 +138,12 @@ export function checkVector(suite, ctx = {}) {
 
   // Public key from the verificationMethod (did:key:<multibase>), compared with the key files.
   const vm = options.verificationMethod;
-  const vmKey = typeof vm === 'string' && vm.startsWith('did:key:') ? multikeyDecode(vm.slice('did:key:'.length)) : null;
+  let vmKey = null;
+  try {
+    if (typeof vm === 'string' && vm.startsWith('did:key:')) vmKey = multikeyDecode(vm.slice('did:key:'.length));
+  } catch {
+    vmKey = null; // a malformed key is reported through verificationMethodCodeMatchesAlg
+  }
   const keyFile = keys[suite.key];
   r.verificationMethodIsKeyFilePublicKey = vm === 'did:key:' + keyFile.publicKeyMultibase;
   r.verificationMethodCodeMatchesAlg = !!vmKey && vmKey.code === p.pkCode && vmKey.payload.length === p.pk;
@@ -183,6 +202,9 @@ export function checkVector(suite, ctx = {}) {
     hashData = published; // the published hash value is the input to signing
     r.intermediates = {
       note: 'canonicalization not recomputed; published canonical text is only hashed',
+      // String level consistency only (not a canonicalization): the five quads of the published proof
+      // configuration text must carry exactly the proof options of the signed file.
+      publishedProofConfigTextCarriesProofOptions: rdfcConfigCarriesOptions(cfgFile.toString('utf8'), options),
       hashOfPublishedProofConfigTextEqualsPublishedHash: eqBytes(hashFn(cfgFile), pubConfigHash),
       hashOfPublishedTransformTextEqualsPublishedHash: eqBytes(hashFn(trFile), pubTransformHash),
     };

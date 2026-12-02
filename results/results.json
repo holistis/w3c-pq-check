@@ -162,6 +162,7 @@
       },
       "intermediates": {
         "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "publishedProofConfigTextCarriesProofOptions": true,
         "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
         "hashOfPublishedTransformTextEqualsPublishedHash": true
       },
@@ -308,6 +309,7 @@
       },
       "intermediates": {
         "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "publishedProofConfigTextCarriesProofOptions": true,
         "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
         "hashOfPublishedTransformTextEqualsPublishedHash": true
       },
@@ -454,6 +456,7 @@
       },
       "intermediates": {
         "note": "canonicalization not recomputed; published canonical text is only hashed",
+        "publishedProofConfigTextCarriesProofOptions": true,
         "hashOfPublishedProofConfigTextEqualsPublishedHash": true,
         "hashOfPublishedTransformTextEqualsPublishedHash": true
       },

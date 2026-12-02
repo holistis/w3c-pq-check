@@ -309,3 +309,21 @@ test('tester: unrelated key material does not verify', () => {
   try { ok = ALGS['ML-DSA-44'].signer.verify(sig65, new Uint8Array(96), k44); } catch { ok = false; }
   assert.equal(ok, false);
 });
+
+test('tester: planted faults in the proof options of an RDFC vector are caught by the string level check', () => {
+  const faults = {
+    created: (p) => { p.created = '2023-02-24T23:36:39Z'; },
+    cryptosuite: (p) => { p.cryptosuite = p.cryptosuite.replace('rdfc', 'jcs'); },
+    purpose: (p) => { p.proofPurpose = 'authentication'; },
+    verificationMethod: (p) => { p.verificationMethod = p.verificationMethod.slice(0, -1) + (p.verificationMethod.endsWith('A') ? 'B' : 'A'); },
+  };
+  for (const suite of [rdfcSuite, rdfc65]) {
+    assert.equal(checkVector(suite, { fast: true }).intermediates.publishedProofConfigTextCarriesProofOptions, true);
+    for (const [name, fn] of Object.entries(faults)) {
+      const signed = clone(rdJson(`${suite.id}/signed-${suite.id}.json`));
+      fn(signed.proof);
+      const r = checkVector(suite, { fast: true, signed });
+      assert.equal(r.intermediates.publishedProofConfigTextCarriesProofOptions, false, `${suite.id} ${name}`);
+    }
+  }
+});
