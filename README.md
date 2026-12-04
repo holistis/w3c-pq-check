@@ -1,13 +1,13 @@
 # w3c-pq-check
 
-An independent check of the six signed test vectors for ML-DSA-44, ML-DSA-65 and
+An outside check of the six signed test vectors for ML-DSA-44, ML-DSA-65 and
 SLH-DSA-SHA2-128s in pull request 51 of w3c/vc-di-quantum-resistant ("Add
 ML-DSA-65, Update ML-DSA and SLH-DSA test vectors"). It asks two questions.
 Does every signature verify? Does signing again with the same secret key give
 exactly the same bytes? The PR says all vectors now use deterministic signatures
 with common keys and seeds (issue 39).
 
-This is a check of a snapshot of an open PR. Read RESULT.md for the findings and
+This is a check of one commit (34a4484) of PR 51. The PR was merged on 4 December 2026 at exactly that commit, so the check describes the merged vectors; later changes to the repository are not covered. Read RESULT.md for the findings and
 for what this does not show.
 
 ## Pinned input
