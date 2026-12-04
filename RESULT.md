@@ -112,8 +112,9 @@ recorded run and in a fresh clone).
   The data to sign (proof configuration hash, then document hash) was confirmed
   by the vectors verifying under that order for jcs, and by the note in the
   spec's hashing section.
-- It checks one commit of an open PR. Later pushes can change everything. Issue
-  39 and the PR discussion were not read.
+- It checks one commit (34a4484) of PR 51, which was merged at that commit on
+  4 December 2026. Later changes to the repository can change everything. Issue
+  39 and the PR discussion were not read when the check was made.
 - Independence has limits. node:crypto and the OpenSSL command line share one
   library family. Only noble is a separate code base. Agreement of two code bases
   with the published bytes is strong evidence, but no FIPS known answer test was
